@@ -1,0 +1,112 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  background:
+    radial-gradient(circle at 20% 20%, #3d466a 0%, transparent 30%),
+    radial-gradient(circle at 80% 70%, #3d6a60 0%, transparent 35%),
+    linear-gradient(160deg, #090b11 0%, #131826 40%, #0b1020 100%);
+  color: #f7f7f7;
+}
+
+.arena-glow {
+  position: fixed;
+  inset: 0;
+  background: repeating-radial-gradient(circle at center, transparent 0 32px, rgba(83, 228, 212, 0.06) 32px 34px);
+  animation: pulseGrid 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseGrid {
+  50% { opacity: 0.35; }
+}
+
+.hud {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  max-width: 640px;
+  margin-inline: auto;
+  border: 1px solid rgba(120, 255, 230, 0.35);
+  border-radius: 14px;
+  background: rgba(6, 13, 24, 0.6);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 0 30px rgba(40, 255, 215, 0.1);
+  user-select: none;
+}
+
+#score {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #7afff0;
+}
+
+#rat {
+  position: fixed;
+  border: 0;
+  background: transparent;
+  cursor: crosshair;
+  z-index: 4;
+  transform-origin: center;
+  animation: jitter 0.18s steps(2) infinite;
+}
+
+.rat-body {
+  font-size: 3.4rem;
+  filter: drop-shadow(0 0 8px rgba(236, 255, 252, 0.35));
+}
+
+.rat-shadow {
+  display: block;
+  width: 46px;
+  height: 9px;
+  border-radius: 999px;
+  margin: -6px auto 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+@keyframes jitter {
+  0% { transform: translate(0, 0) rotate(-4deg); }
+  50% { transform: translate(2px, -1px) rotate(4deg) scale(1.06); }
+  100% { transform: translate(-2px, 1px) rotate(-3deg); }
+}
+
+#explosion {
+  position: fixed;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.3);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 6;
+}
+
+#explosion span {
+  position: absolute;
+  font-size: 2.2rem;
+}
+
+#explosion span:nth-child(2) {
+  font-size: 1.5rem;
+  transform: translate(28px, -18px);
+}
+
+#explosion span:nth-child(3) {
+  font-size: 1.4rem;
+  transform: translate(-20px, 18px);
+}
+
+#explosion.show {
+  opacity: 1;
+  transform: scale(1.25);
+}
