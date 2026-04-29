@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Attrape le Rat</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="arena-glow" aria-hidden="true"></div>
+
+    <main class="hud">
+      <h1>🐀 Attrape le Rat !</h1>
+      <p>Un rat mutant sème le chaos dans le labo. Clique vite pour le faire exploser 💥</p>
+      <p id="score">Score : 0</p>
+    </main>
+
+    <button id="rat" aria-label="Rat à attraper">
+      <span class="rat-body">🐀</span>
+      <span class="rat-shadow" aria-hidden="true"></span>
+    </button>
+
+    <div id="explosion" aria-hidden="true">
+      <span>💥</span>
+      <span>✨</span>
+      <span>🔥</span>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
